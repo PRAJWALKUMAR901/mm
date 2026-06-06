@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spending Insights</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="insights.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- PapaParse for CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- Chart.js for visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Expense Tracker Insights</h1>
+            <p>Your dashboard updates automatically when new data is added via the API.</p>
+        </header>
+
+        <main>
+            <div id="loading" class="dropzone" style="display: flex; justify-content: center; align-items: center; min-height: 200px;">
+                <p style="font-size: 1.25rem; font-weight: 600; color: #94a3b8;">Loading your insights...</p>
+            </div>
+
+            <div id="dashboard" class="dashboard hidden">
+                <div class="summary-cards">
+                    <div class="card glass">
+                        <h3>Most Transactions</h3>
+                        <div class="card-value" id="top-day-val">--</div>
+                        <div class="card-subtitle" id="top-day-sub">-- transactions</div>
+                    </div>
+                    <div class="card glass danger">
+                        <h3>Highest Single Expense</h3>
+                        <div class="card-value" id="high-spend-val">₹0</div>
+                        <div class="card-subtitle" id="high-spend-desc">-- on --</div>
+                    </div>
+                    <div class="card glass success">
+                        <h3>Lowest Expense</h3>
+                        <div class="card-value" id="low-spend-val">₹0</div>
+                        <div class="card-subtitle" id="low-spend-desc">-- on --</div>
+                    </div>
+                </div>
+
+                <div class="main-content">
+                    <div class="insights-panel glass">
+                        <div class="panel-header">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            <h2>Smart Insights</h2>
+                        </div>
+                        <div class="insights-grid" id="insights-list">
+                            <!-- Filled via JS -->
+                        </div>
+                        <div class="financial-tip">
+                            <div class="tip-icon">💡</div>
+                            <div class="tip-content">
+                                <strong>Pro Tip:</strong>
+                                <span>Instead of tracking every coffee, focus on grouping your expenses into categories (like "Food", "Transport") to discover where your money truly goes over the month.</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-panel glass">
+                        <canvas id="spendingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
